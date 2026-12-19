@@ -5,6 +5,8 @@ Content mirrors PRESENTATION_BLUEPRINT.md slide-for-slide.
 Self-contained single HTML file, no external dependencies.
 """
 
+from pathlib import Path
+
 SLIDES = [
     {
         "num": 1,
@@ -69,7 +71,7 @@ SLIDES = [
         "type": "body",
         "title": "Built to be trusted.",
         "body": [
-            "Claude Opus 4.6 with adaptive thinking — the same model used in enterprise deployments",
+            "Claude Opus 5.5 with adaptive thinking — the same model used in enterprise deployments",
             "Schema-constrained JSON output — typed, parseable, version-controllable. Same schema every run.",
             "python-pptx rendering — native Office format, no conversion artifacts",
             "Three themes (dark, light, corporate) — designed for real environments, not demos",
@@ -357,7 +359,7 @@ def build():
 </body>
 </html>"""
 
-    out = "AI_Presentation_Generator_Pitch.html"
+    out = str(Path(__file__).with_name("AI_Presentation_Generator_Pitch.html"))
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"Saved: {out}  ({len(SLIDES)} slides)")

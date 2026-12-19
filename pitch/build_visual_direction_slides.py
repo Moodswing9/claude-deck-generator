@@ -13,10 +13,11 @@ Rules applied throughout:
 - Inter/Segoe UI, JetBrains Mono/Consolas
 """
 
+from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
-from pptx.util import Inches, Pt, Emu
+from pptx.util import Inches, Pt
 
 # ---------------------------------------------------------------------------
 # Color system — exactly as specified in VISUAL_DIRECTION.md
@@ -443,7 +444,7 @@ def build():
     slide_checklist(prs)
     slide_brief(prs)
 
-    out = "Visual_Direction.pptx"
+    out = str(Path(__file__).with_name("Visual_Direction.pptx"))
     prs.save(out)
     print(f"Saved: {out}  (12 slides)")
 

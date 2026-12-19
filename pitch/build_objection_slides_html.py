@@ -5,6 +5,8 @@ Content mirrors build_objection_slides.py and OBJECTION_SLIDES.md exactly.
 Self-contained single HTML file, no external dependencies.
 """
 
+from pathlib import Path
+
 OBJECTIONS = [
     {
         "number": 1,
@@ -363,7 +365,7 @@ def build():
 </body>
 </html>"""
 
-    out = "Objection_Handling_Slides.html"
+    out = str(Path(__file__).with_name("Objection_Handling_Slides.html"))
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"Saved: {out}")

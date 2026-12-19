@@ -11,7 +11,7 @@
 | Section | Content |
 |---------|---------|
 | **Problem** | Ask anyone in this room how long their last deck took. Multiply by headcount. Multiply by 52 weeks. That number doesn't appear on your P&L. It should. |
-| **Solution** | One command. Claude Opus 4.6 generates structure, argument, and speaker notes. 60 seconds. Native .pptx or .html. |
+| **Solution** | One command. Claude Opus 5.5 generates structure, argument, and speaker notes. 60 seconds. Native .pptx or .html. |
 | **Proof** | Live. Schema-constrained output. Open source. Run it in this room. |
 | **Ask** | Three commands. Judge the output yourself. |
 

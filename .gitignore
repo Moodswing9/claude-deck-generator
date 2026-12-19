@@ -7,3 +7,7 @@ __pycache__/
 .agents/
 .claude/
 skills-lock.json
+
+# Decks generate.py writes to the repo root (committed decks live in pitch/ and examples/)
+/*.pptx
+/*.html

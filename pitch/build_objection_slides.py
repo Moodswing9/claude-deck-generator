@@ -6,6 +6,7 @@ Content mirrors OBJECTION_SLIDES.md exactly.
 Theme: corporate dark (matches QA deck).
 """
 
+from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
@@ -386,7 +387,7 @@ def build():
     master_close_slide(prs)
     delivery_slide(prs)
 
-    out = "Objection_Handling_Slides.pptx"
+    out = str(Path(__file__).with_name("Objection_Handling_Slides.pptx"))
     prs.save(out)
     total = 1 + len(OBJECTIONS) + 2
     print(f"Saved: {out}  ({total} slides)")

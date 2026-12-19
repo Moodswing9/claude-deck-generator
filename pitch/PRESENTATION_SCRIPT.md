@@ -234,7 +234,7 @@
 **Headline:** "Built to be trusted."
 
 **Bullets:**
-- Claude Opus 4.6 with adaptive thinking — the same model used in enterprise deployments
+- Claude Opus 5.5 with adaptive thinking — the same model used in enterprise deployments
 - Schema-constrained JSON output — typed, parseable, version-controllable. Same schema every run.
 - python-pptx rendering — native Office format, zero conversion artifacts
 
@@ -246,7 +246,7 @@
 
 [BEAT]
 
-"The model is Claude Opus 4.6 with adaptive thinking enabled. That means it doesn't just respond — it reasons. It plans the slide structure before it writes a single word, the same way a consultant would."
+"The model is Claude Opus 5.5 with adaptive thinking enabled. That means it doesn't just respond — it reasons. It plans the slide structure before it writes a single word, the same way a consultant would."
 
 [BEAT]
 

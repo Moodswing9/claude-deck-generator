@@ -9,6 +9,8 @@ Mirrors the design of build_closing_slide.py:
   - Command block at bottom
 """
 
+from pathlib import Path
+
 HTML = """\
 <!DOCTYPE html>
 <html lang="en">
@@ -138,7 +140,7 @@ HTML = """\
 """
 
 def build():
-    out = "Closing_Slide.html"
+    out = str(Path(__file__).with_name("Closing_Slide.html"))
     with open(out, "w", encoding="utf-8") as f:
         f.write(HTML)
     print(f"Saved: {out}")

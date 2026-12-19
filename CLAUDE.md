@@ -31,7 +31,7 @@ export UNSPLASH_ACCESS_KEY=your-unsplash-access-key
 
 ## Architecture
 
-The core generation lives in `generate.py`, which is also imported by `app.py` (Streamlit web UI) and `healthcheck.py`. The `build_*.py` files are standalone one-off deck builders.
+The core generation lives in `generate.py`, which is also imported by `app.py` (Streamlit web UI) and `healthcheck.py`. The `pitch/build_*.py` files are standalone one-off deck builders; each writes its output next to itself in `pitch/`.
 
 **Data flow:** CLI args → `generate_content()` (Claude API) → `build_pptx()` or `build_html()` → file on disk.
 
@@ -57,7 +57,7 @@ Adding a new theme means adding one dict entry with both sets of keys.
 
 - `ANTHROPIC_API_KEY` must be set in the environment — the tool will raise an `AuthenticationError` without it.
 - Output filename is auto-derived from the topic (alphanumeric + spaces/dashes/underscores, max 40 chars) if `--output` is not specified.
-- `.pptx` files are no longer gitignored — all presentation files are committed.
+- Decks that `generate.py` writes to the repo root (`/*.pptx`, `/*.html`) are gitignored. Committed decks live in `pitch/` (the boardroom kit) and `examples/` (samples).
 
 ## Custom slide builders
 
@@ -65,14 +65,14 @@ One-off decks with bespoke layouts that `generate.py` can't produce:
 
 | File | Output | Description |
 |------|--------|-------------|
-| `build_closing_slide.py` | `Closing_Slide.pptx` | Single closing slide — white bg, red bar, three metric rows, command block |
-| `build_closing_slide_html.py` | `Closing_Slide.html` | HTML mirror of the closing slide — self-contained, no external dependencies |
-| `build_objection_slides.py` | `Objection_Handling_Slides.pptx` | 9-slide objection deck — title + 6 objections (concede/flip/close) + master close + delivery principles |
-| `build_objection_slides_html.py` | `Objection_Handling_Slides.html` | HTML mirror of the objection deck — self-contained, no external dependencies |
-| `build_pitch_html.py` | `AI_Presentation_Generator_Pitch.html` | 11-slide pitch HTML — mirrors PRESENTATION_BLUEPRINT.md slide-for-slide, no fabricated stats |
-| `build_pitch_slides.py` | `AI_Presentation_Generator_Pitch.pptx` | 11-slide pitch pptx — mirrors PRESENTATION_BLUEPRINT.md slide-for-slide, no fabricated stats |
-| `build_qa_slides.py` | `QA_Prep_Slides.pptx` | 13-slide Q&A deck — numbered badge per question, bridging phrases, golden rule |
-| `build_visual_direction_slides.py` | `Visual_Direction.pptx` | 12-slide design brief — dark theme, Signal Blue accent used once per slide |
+| `pitch/build_closing_slide.py` | `pitch/Closing_Slide.pptx` | Single closing slide — white bg, red bar, three metric rows, command block |
+| `pitch/build_closing_slide_html.py` | `pitch/Closing_Slide.html` | HTML mirror of the closing slide — self-contained, no external dependencies |
+| `pitch/build_objection_slides.py` | `pitch/Objection_Handling_Slides.pptx` | 9-slide objection deck — title + 6 objections (concede/flip/close) + master close + delivery principles |
+| `pitch/build_objection_slides_html.py` | `pitch/Objection_Handling_Slides.html` | HTML mirror of the objection deck — self-contained, no external dependencies |
+| `pitch/build_pitch_html.py` | `pitch/AI_Presentation_Generator_Pitch.html` | 11-slide pitch HTML — mirrors PRESENTATION_BLUEPRINT.md slide-for-slide, no fabricated stats |
+| `pitch/build_pitch_slides.py` | `pitch/AI_Presentation_Generator_Pitch.pptx` | 11-slide pitch pptx — mirrors PRESENTATION_BLUEPRINT.md slide-for-slide, no fabricated stats |
+| `pitch/build_qa_slides.py` | `pitch/QA_Prep_Slides.pptx` | 13-slide Q&A deck — numbered badge per question, bridging phrases, golden rule |
+| `pitch/build_visual_direction_slides.py` | `pitch/Visual_Direction.pptx` | 12-slide design brief — dark theme, Signal Blue accent used once per slide |
 
 Each builder is self-contained, requires only `python-pptx`, and uses `prs.slide_layouts[6]` (blank) with all elements drawn manually. No API call needed — content is hardcoded.
 
@@ -82,17 +82,17 @@ The repo ships a full boardroom playbook for pitching the tool itself:
 
 | File | What it is |
 |------|------------|
-| `AI_Presentation_Generator_Pitch.pptx` / `.html` | 11-slide pitch deck, corporate theme |
-| `Closing_Slide.pptx` | Single closing slide — white bg, three numbers, one command |
-| `QA_Prep_Slides.pptx` | 13-slide Q&A deck — 10 hardest questions, bridging phrases, golden rule |
-| `Objection_Handling_Slides.pptx` / `.html` | 6 objections preemptively neutralized |
-| `Visual_Direction.pptx` | 12-slide design brief embodying every rule it describes |
-| `opening_slide.html` | Animated terminal hook for live presentations |
-| `PRESENTATION_BLUEPRINT.md` | Narrative strategy and slide rationale |
-| `PRESENTATION_SCRIPT.md` | Word-for-word speaker script with pause marks |
-| `DATA_NARRATIVE.md` | McKinsey-style data framework for pitching the tool |
-| `EXECUTIVE_SUMMARY.md` | 60-word Goldman Sachs-style summary slide |
-| `OBJECTION_SLIDES.md` | Concede-flip-close structure for 6 common objections |
-| `CLOSING_SLIDE.md` | Master closer framework with full script |
-| `QA_PREP.md` | 10 hardest questions with sharp answers + 3 bridging phrases |
-| `VISUAL_DIRECTION.md` | Creative direction brief — palette, typography, layouts, chart rules |
+| `pitch/AI_Presentation_Generator_Pitch.pptx` / `.html` | 11-slide pitch deck, corporate theme |
+| `pitch/Closing_Slide.pptx` | Single closing slide — white bg, three numbers, one command |
+| `pitch/QA_Prep_Slides.pptx` | 13-slide Q&A deck — 10 hardest questions, bridging phrases, golden rule |
+| `pitch/Objection_Handling_Slides.pptx` / `.html` | 6 objections preemptively neutralized |
+| `pitch/Visual_Direction.pptx` | 12-slide design brief embodying every rule it describes |
+| `pitch/opening_slide.html` | Animated terminal hook for live presentations |
+| `pitch/PRESENTATION_BLUEPRINT.md` | Narrative strategy and slide rationale |
+| `pitch/PRESENTATION_SCRIPT.md` | Word-for-word speaker script with pause marks |
+| `pitch/DATA_NARRATIVE.md` | McKinsey-style data framework for pitching the tool |
+| `pitch/EXECUTIVE_SUMMARY.md` | 60-word Goldman Sachs-style summary slide |
+| `pitch/OBJECTION_SLIDES.md` | Concede-flip-close structure for 6 common objections |
+| `pitch/CLOSING_SLIDE.md` | Master closer framework with full script |
+| `pitch/QA_PREP.md` | 10 hardest questions with sharp answers + 3 bridging phrases |
+| `pitch/VISUAL_DIRECTION.md` | Creative direction brief — palette, typography, layouts, chart rules |

@@ -6,6 +6,7 @@ Theme: corporate dark (navy/slate/sky blue).
 No unsourced statistics. No fabricated compliance claims. No roadmap.
 """
 
+from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
@@ -218,7 +219,7 @@ def s7_architecture(prs):
     divider(slide, 0.88)
 
     items = [
-        "Claude Opus 4.6 with adaptive thinking — the same model used in enterprise deployments",
+        "Claude Opus 5.5 with adaptive thinking — the same model used in enterprise deployments",
         "Schema-constrained JSON output — typed, parseable, version-controllable. Same schema every run.",
         "python-pptx rendering — native Office format, no conversion artifacts",
         "Three themes (dark, light, corporate) — designed for real environments, not demos",
@@ -342,7 +343,7 @@ def build():
     s10_close(prs)
     s11_ask(prs)
 
-    out = "AI_Presentation_Generator_Pitch.pptx"
+    out = str(Path(__file__).with_name("AI_Presentation_Generator_Pitch.pptx"))
     prs.save(out)
     print(f"Saved: {out}  (11 slides)")
 

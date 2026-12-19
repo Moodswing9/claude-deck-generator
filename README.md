@@ -182,30 +182,30 @@ Vision runs all images in **parallel** (`asyncio.gather` + `asyncio.to_thread`),
 
 ## Complete Presentation Suite
 
-The [v4.0.0 release](https://github.com/Moodswing9/claude-deck-generator/releases/tag/v4.0.0) ships a full boardroom playbook alongside the generator.
+The [v4.0.0 release](https://github.com/Moodswing9/claude-deck-generator/releases/tag/v4.0.0) ships a full boardroom playbook alongside the generator. It lives in [`pitch/`](pitch/); sample decks made with `generate.py` are in [`examples/`](examples/).
 
 ### 📊 Decks
 
 | File | Description |
 |:---|:---|
-| `AI_Presentation_Generator_Pitch.pptx` | 11-slide boardroom pitch with speaker notes |
-| `Closing_Slide.pptx` | Single closing slide — white background, three numbers, one command |
-| `QA_Prep_Slides.pptx` | 12-slide Q&A deck — 10 hardest questions, bridging phrases, golden rule |
-| `Objection_Handling_Slides.pptx` | 9-slide deck — concede / flip / close framework for 6 objections |
-| `Visual_Direction.pptx` | 12-slide design brief — one accent per slide, embodies every rule it describes |
+| `pitch/AI_Presentation_Generator_Pitch.pptx` | 11-slide boardroom pitch with speaker notes |
+| `pitch/Closing_Slide.pptx` | Single closing slide — white background, three numbers, one command |
+| `pitch/QA_Prep_Slides.pptx` | 12-slide Q&A deck — 10 hardest questions, bridging phrases, golden rule |
+| `pitch/Objection_Handling_Slides.pptx` | 9-slide deck — concede / flip / close framework for 6 objections |
+| `pitch/Visual_Direction.pptx` | 12-slide design brief — one accent per slide, embodies every rule it describes |
 
 ### 📋 Playbook
 
 | File | Description |
 |:---|:---|
-| `EXECUTIVE_SUMMARY.md` | 60-word Goldman Sachs-style summary — problem, solution, proof, ask |
-| `PRESENTATION_BLUEPRINT.md` | Strategic narrative framework |
-| `PRESENTATION_SCRIPT.md` | Word-for-word speaker script with pause marks |
-| `DATA_NARRATIVE.md` | McKinsey-style data narrative — raw numbers to boardroom decisions |
-| `OBJECTION_SLIDES.md` | Concede-flip-close structure for 6 common objections |
-| `CLOSING_SLIDE.md` | Master closer framework with full script |
-| `QA_PREP.md` | 10 hardest questions with sharp answers + 3 bridging phrases |
-| `VISUAL_DIRECTION.md` | Creative direction brief — palette, typography, layouts, chart rules |
+| `pitch/EXECUTIVE_SUMMARY.md` | 60-word Goldman Sachs-style summary — problem, solution, proof, ask |
+| `pitch/PRESENTATION_BLUEPRINT.md` | Strategic narrative framework |
+| `pitch/PRESENTATION_SCRIPT.md` | Word-for-word speaker script with pause marks |
+| `pitch/DATA_NARRATIVE.md` | McKinsey-style data narrative — raw numbers to boardroom decisions |
+| `pitch/OBJECTION_SLIDES.md` | Concede-flip-close structure for 6 common objections |
+| `pitch/CLOSING_SLIDE.md` | Master closer framework with full script |
+| `pitch/QA_PREP.md` | 10 hardest questions with sharp answers + 3 bridging phrases |
+| `pitch/VISUAL_DIRECTION.md` | Creative direction brief — palette, typography, layouts, chart rules |
 
 ---
 

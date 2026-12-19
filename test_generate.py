@@ -27,8 +27,6 @@ from generate import (
     SLIDE_SCHEMA,
     _css,
     _slide_html,
-    _pptx_textbox,
-    _pptx_set_bg,
     build_pptx,
     build_html,
     generate_content,
@@ -279,14 +277,12 @@ class TestBuildPptx(unittest.TestCase):
         self.assertEqual(len(prs.slides), 6)
 
     def test_all_themes_produce_valid_pptx(self):
-        from pptx import Presentation
         for theme_name in THEMES:
             with self.subTest(theme=theme_name):
                 prs = self._build(theme_name)
                 self.assertGreater(len(prs.slides), 0)
 
     def test_slide_dimensions(self):
-        from pptx.util import Inches
         prs = self._build()
         self.assertAlmostEqual(prs.slide_width.inches, 10.0, places=1)
         self.assertAlmostEqual(prs.slide_height.inches, 5.625, places=2)
@@ -585,7 +581,6 @@ class TestCheckRateLimit(unittest.TestCase):
 
     def setUp(self):
         # Reset global state before each test
-        import generate
         generate._last_api_call = 0.0
 
     def test_first_call_passes_immediately(self):
@@ -594,7 +589,6 @@ class TestCheckRateLimit(unittest.TestCase):
         self.assertLess(time.monotonic() - start, 1.0)
 
     def test_second_call_within_interval_sleeps(self):
-        import generate
         generate._last_api_call = time.monotonic()  # simulate a very recent call
         with patch("generate.time.sleep") as mock_sleep:
             _check_rate_limit()
@@ -603,14 +597,12 @@ class TestCheckRateLimit(unittest.TestCase):
             self.assertGreater(wait, 0)
 
     def test_second_call_after_interval_passes_immediately(self):
-        import generate
         generate._last_api_call = time.monotonic() - 20.0  # well past the interval
         with patch("generate.time.sleep") as mock_sleep:
             _check_rate_limit()
             mock_sleep.assert_not_called()
 
     def test_updates_last_api_call_timestamp(self):
-        import generate
         before = time.monotonic()
         _check_rate_limit()
         self.assertGreaterEqual(generate._last_api_call, before)
@@ -649,11 +641,8 @@ class TestFetchSlideImages(unittest.TestCase):
         mock_resp.json.return_value = {"results": [{"urls": {"small": "https://example.com/img.jpg"}}]}
         try:
             with patch("generate.requests.get", return_value=mock_resp) as mock_get:
-                result = g.fetch_slide_images(self._slides())
+                g.fetch_slide_images(self._slides())
                 # section slide "Part One" should not trigger a request
-                called_queries = [call.kwargs.get("params", {}).get("query") or call.args[1].get("query")
-                                  for call in mock_get.call_args_list
-                                  if mock_get.call_args_list]
                 self.assertNotIn("Part One", [
                     c[1].get("params", {}).get("query") if len(c) > 1 else None
                     for c in [list(ca) for ca in mock_get.call_args_list]
