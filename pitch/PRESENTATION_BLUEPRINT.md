@@ -125,7 +125,7 @@ That number doesn't appear on your P&L. It should.
 **Title:** "Built to be trusted."
 
 **Content:**
-- Claude Opus 4.6 with adaptive thinking — the same model used in enterprise deployments
+- Claude Opus 5.5 with adaptive thinking — the same model used in enterprise deployments
 - Structured JSON schema output — typed, parseable, version-controllable. Same schema every run.
 - python-pptx rendering — native Office format, no conversion artifacts
 - Three themes (dark, light, corporate) — designed for real environments, not demos

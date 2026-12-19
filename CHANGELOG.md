@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+### Changed
+- Repo root tidied: the boardroom pitch kit (decks, `build_*.py` builders and playbook docs) moved to `pitch/`; sample decks moved to `examples/`. Each builder now writes its output next to itself, so it works from any folder
+- Decks `generate.py` writes to the repo root are gitignored
+- Pitch materials say Claude Opus 5.5 (they still said Opus 4.6); the pitch deck .pptx and .html were rebuilt
+- CI tests Python 3.11–3.14 and lints with ruff (syntax errors and pyflakes); GitHub Actions are pinned to commit SHAs
+
+### Removed
+- "The future of Iran vs USA_Israel War…" sample deck
+
+### Fixed
+- Unused imports and two unused test variables (found by ruff)
+
+### Added
+- `SECURITY.md`: report vulnerabilities privately through GitHub
+
 ## [4.7.1] — 2026-11-15
 ### Security
 - `healthcheck.py` no longer prints any part of your API keys. It showed the first 8 characters of `UNSPLASH_ACCESS_KEY` (and the `ANTHROPIC_API_KEY` prefix); both now just say "set" (CodeQL `py/clear-text-logging-sensitive-data`)

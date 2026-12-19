@@ -9,6 +9,7 @@ Design spec from CLOSING_SLIDE.md:
   - No logo. No decoration. The numbers are the design.
 """
 
+from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
@@ -112,7 +113,7 @@ def build():
         "Sit down. Say nothing else. The silence is the close."
     )
 
-    out = "Closing_Slide.pptx"
+    out = str(Path(__file__).with_name("Closing_Slide.pptx"))
     prs.save(out)
     print(f"Saved: {out}")
 

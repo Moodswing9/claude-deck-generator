@@ -8,7 +8,6 @@ Deploy:
     https://streamlit.io/cloud → connect GitHub repo → set ANTHROPIC_API_KEY secret
 """
 
-import io
 import os
 import tempfile
 

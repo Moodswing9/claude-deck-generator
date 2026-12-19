@@ -6,6 +6,7 @@ Plus a title slide and a bridging phrases slide.
 Theme: corporate (dark blue — signals authority, not defensiveness).
 """
 
+from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
@@ -279,7 +280,7 @@ def build():
     bridge_slide(prs)
     golden_rule_slide(prs)
 
-    out = "QA_Prep_Slides.pptx"
+    out = str(Path(__file__).with_name("QA_Prep_Slides.pptx"))
     prs.save(out)
     print(f"Saved: {out}  ({1 + len(QA) + 2} slides)")
 
