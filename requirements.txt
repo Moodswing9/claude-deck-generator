@@ -3,4 +3,4 @@ markitdown[pptx]==0.1.7
 python-pptx==1.0.2
 requests==2.34.2
 streamlit==1.69.0
-openai>=3.72.0
+openai>=3.76.1
